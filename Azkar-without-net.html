@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أذكار المسلم 🌸</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
+body{background:#FEF6DF;margin:0;padding:12px;padding-bottom:90px}
+.top{text-align:center;background:#fff;border-radius:22px;padding:14px}
+.top b{font-size:28px;color:#1E4D2B}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tabs button{flex:1;background:#fff;border:2px solid #1E4D2B;border-radius:16px;padding:10px 2px;font-size:19px;font-weight:700;color:#1E4D2B;min-width:80px}
+.tabs button.active{background:#1E4D2B;color:#fff}
+.card{background:#fff;border-radius:22px;padding:16px;margin:12px 0}
+.card.done{background:#EAF7EA!important;border:2px solid #1E4D2B}
+.card h3{display:none}
+.card .text{font-size:26px;line-height:2.1;text-align:center}
+.card .virtue{display:block;background:#FFF9D1;border:2px dashed #E8C547;border-radius:14px;padding:10px;font-size:20px;line-height:1.9;text-align:center;margin:12px 0 0;color:#5A4A00;font-weight:700}
+.card .virtue small{display:block;font-size:17px;color:#8A7A00;font-weight:400;margin-top:4px}
+.progress{height:12px;background:#E8E4D0;border-radius:20px;overflow:hidden;margin:12px 0 6px}
+.progress-fill{height:100%;width:0%;background:#1E4D2B}
+.count-txt{text-align:center;font-size:20px;color:#1E4D2B;font-weight:700;margin:4px 0 8px}
+.btn-row{display:flex;gap:8px;direction:rtl}
+.btn-row button{flex:1;padding:13px;font-size:21px;border:0;border-radius:14px;font-weight:700}
+.done-btn{background:#1E4D2B;color:#fff;flex:2}
+.minus-btn{background:#F1EEDD;flex:.6}
+.reset-btn{background:#E8E4D0;flex:.6}
+.section-title{background:#1E4D2B;color:#fff;border-radius:16px;padding:10px;text-align:center;font-size:24px;margin:16px 0 6px}
+.add-top-btn{width:100%;padding:12px;background:#1E4D2B;color:#fff;border:0;border-radius:14px;font-size:21px;font-weight:700;margin:8px 0}
+.add-form{background:#fff;border-radius:18px;padding:14px;margin:10px 0;display:none;border:2px solid #1E4D2B}
+.add-form button{width:100%;padding:13px;font-size:21px;border:0;border-radius:14px;background:#1E4D2B;color:#fff;font-weight:700;margin-top:6px}
+input,textarea{width:100%;padding:12px;border:2px solid #E8E4D0;border-radius:14px;font-size:21px;text-align:center;margin:6px 0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif}
+.edit-btn{background:#FFF9D1;border:1px solid #E8E4D0;border-radius:10px;padding:7px 12px;font-size:17px;margin-top:8px}
+.tasbih-num{font-size:44px;font-weight:700;color:#1E4D2B;text-align:center}
+.tasbih-status,.tasbih-total{text-align:center;font-size:19px;color:#1E4D2B;font-weight:700}
+.tasbih-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tasbih-item{background:#fff;border:2px solid #E8E4D0;border-radius:18px;padding:12px;text-align:center}
+.tasbih-item .num{font-size:32px;color:#1E4D2B;font-weight:700}
+.tasbih-item button{width:100%;margin-top:4px;padding:12px;font-size:20px;border:0;border-radius:12px;font-weight:700}
+.btn-pink{background:#1E4D2B;color:#fff}
+.btn-gray{background:#E8E4D0}
+.edit-modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:999}
+.edit-modal.open{display:flex}
+.edit-box{background:#fff;border-radius:22px 22px 0 0;padding:18px;width:100%;max-height:92vh;overflow:auto}
+.edit-box h3{display:block;text-align:center;font-size:24px;margin:0 0 10px}
+.edit-box label{display:block;text-align:right;font-size:19px;font-weight:700;color:#1E4D2B;margin:8px 4px 0}
+.edit-box textarea{min-height:150px;text-align:right;line-height:1.9}
+.edit-box button{width:100%;padding:13px;font-size:21px;border:0;border-radius:14px;font-weight:700;margin-top:8px}
+.btn-save{background:#1E4D2B;color:#fff}
+.btn-cancel{background:#E8E4D0;color:#333}
+.btn-del{background:#ffdddd;color:#a00}
+</style>
+</head>
+<body>
+<div class="top"><b>🌸 أذكار المسلم 🌸</b><p>حصن المسلم - الصباح والمساء والنوم وبعد الصلاة والأذكار الجامعة والرقى الشرعية<br><small style="color:#777">نصوص الأذكار من حصن المسلم، والفضائل المذكورة فقط هي الثابتة في صحيح السنة مع مصدرها</small></p></div>
+<div class="tabs">
+<button class="active" onclick="showTab('sabah',this)">🌅<br>الصباح</button>
+<button onclick="showTab('masa',this)">🌙<br>المساء</button>
+<button onclick="showTab('noom',this)">🛏️<br>النوم</button>
+<button onclick="showTab('salah',this)">🕌<br>بعد الصلاة</button>
+<button onclick="showTab('jamia',this)">🤲<br>جامعة</button>
+<button onclick="showTab('ruqya',this)">🛡️<br>رقى شرعية</button>
+<button onclick="showTab('sebha',this)">📿<br>المسبحة</button>
+</div>
+
+<div id="tab-sabah"><div class="section-title">🌅 أذكار الصباح</div><button class="add-top-btn" onclick="toggleAddForm('sabah')">➕ أضف ذكر</button><div class="add-form" id="form-sabah"><textarea id="text-sabah" placeholder="اكتبي نص الذكر هنا... مثال: يا ذا الجلال والإكرام"></textarea><input id="count-sabah" type="number" value="100"><button onclick="addDhikr('sabah')">حفظ ✅</button></div><div id="sabah-list"></div></div>
+<div id="tab-masa" style="display:none"><div class="section-title">🌙 أذكار المساء</div><button class="add-top-btn" onclick="toggleAddForm('masa')">➕ أضف ذكر</button><div class="add-form" id="form-masa"><textarea id="text-masa" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-masa" type="number" value="100"><button onclick="addDhikr('masa')">حفظ ✅</button></div><div id="masa-list"></div></div>
+<div id="tab-noom" style="display:none"><div class="section-title">🛏️ أذكار النوم</div><button class="add-top-btn" onclick="toggleAddForm('noom')">➕ أضف ذكر</button><div class="add-form" id="form-noom"><textarea id="text-noom" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-noom" type="number" value="100"><button onclick="addDhikr('noom')">حفظ ✅</button></div><div id="noom-list"></div></div>
+<div id="tab-salah" style="display:none"><div class="section-title">🕌 أذكار بعد الصلاة</div><button class="add-top-btn" onclick="toggleAddForm('salah')">➕ أضف ذكر</button><div class="add-form" id="form-salah"><textarea id="text-salah" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-salah" type="number" value="100"><button onclick="addDhikr('salah')">حفظ ✅</button></div><div id="salah-list"></div></div>
+<div id="tab-jamia" style="display:none"><div class="section-title">🤲 أذكار جامعة</div><div style="text-align:center;font-size:18px;color:#777">من جوامع دعاء النبي ﷺ</div><button class="add-top-btn" onclick="toggleAddForm('jamia')">➕ أضف ذكر</button><div class="add-form" id="form-jamia"><textarea id="text-jamia" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-jamia" type="number" value="100"><button onclick="addDhikr('jamia')">حفظ ✅</button></div><div id="jamia-list"></div></div>
+<div id="tab-ruqya" style="display:none"><div class="section-title">🛡️ الرقى الشرعية</div><div style="text-align:center;font-size:18px;color:#777">من زاد المعاد - ابن القيم</div><button class="add-top-btn" onclick="toggleAddForm('ruqya')">➕ أضف ذكر</button><div class="add-form" id="form-ruqya"><textarea id="text-ruqya" placeholder="اكتبي نص الذكر هنا..."></textarea><input id="count-ruqya" type="number" value="100"><button onclick="addDhikr('ruqya')">حفظ ✅</button></div><div id="ruqya-list"></div></div>
+
+<div id="tab-sebha" style="display:none">
+<div class="section-title">📿 المسبحة</div>
+<div class="tasbih-grid">
+<div class="tasbih-item"><b>سُبْحَانَ اللهِ وَالْحَمْدُ للهِ وَلَا إِلَهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ</b><div class="num" id="c1">0</div><button class="btn-pink" onclick="addCount('c1')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c1')">تصفير</button></div>
+<div class="tasbih-item"><b>سُبْحَانَ اللهِ وَبِحَمْدِهِ</b><div class="num" id="c2">0</div><button class="btn-pink" onclick="addCount('c2')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c2')">تصفير</button></div>
+<div class="tasbih-item"><b>لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</b><div class="num" id="c3">0</div><button class="btn-pink" onclick="addCount('c3')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c3')">تصفير</button></div>
+<div class="tasbih-item"><b>أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ</b><div class="num" id="c4">0</div><button class="btn-pink" onclick="addCount('c4')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c4')">تصفير</button></div>
+<div class="tasbih-item"><b>لَا إِلَهَ إِلَّا اللهُ</b><div class="num" id="c5">0</div><button class="btn-pink" onclick="addCount('c5')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c5')">تصفير</button></div>
+<div class="tasbih-item"><b>اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ</b><div class="num" id="c6">0</div><button class="btn-pink" onclick="addCount('c6')">✓ اضغط هنا</button><button class="btn-gray" onclick="resetCount('c6')">تصفير</button></div>
+</div>
+</div>
+
+<div class="edit-modal" id="editModal">
+<div class="edit-box">
+<h3>✏️ تعديل الذكر</h3>
+<label>نص الذكر</label>
+<textarea id="editText" placeholder="نص الذكر"></textarea>
+<label>عدد المرات</label>
+<input id="editCount" type="number" value="1">
+<button class="btn-save" onclick="saveEdit()">حفظ التعديل ✅</button>
+<button class="btn-cancel" onclick="closeEdit()">إلغاء</button>
+<button class="btn-del" onclick="deleteCurrent()">🗑️ حذف الذكر ده</button>
+</div>
+</div>
+
+<script>
+function showTab(n,b){['sabah','masa','noom','salah','jamia','ruqya','sebha'].forEach(function(t){document.getElementById('tab-'+t).style.display=t==n?'block':'none'});document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('active')});if(b)b.classList.add('active');window.scrollTo(0,0)}
+function toggleAddForm(g){var f=document.getElementById('form-'+g);f.style.display=f.style.display==='block'?'none':'block'}
+
+// نصوص من حصن المسلم. الفضيلة تظهر فقط إذا كان لها حديث ثابت، وإلا تترك فارغة - لا تأليف
+var SABAH=[
+["آية الكرسي","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,"💎 أعظم آية في القرآن<br><small>صحيح مسلم</small>"],
+["الإخلاص والفلق والناس","قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ",3,"💎 من قالها حين يصبح وحين يمسي 3 مرات كفته من كل شيء<br><small>أبو داود والترمذي والنسائي، صححه الألباني</small>"],
+["أصبحنا وأصبح الملك لله","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ، وَالْحَمْدُ للهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",1,""],
+["سيد الاستغفار","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",1,"💎 من قالها موقناً بها حين يصبح فمات من يومه دخل الجنة، ومن قالها حين يمسي فمات من ليلته دخل الجنة<br><small>صحيح البخاري</small>"],
+["رضيت بالله رباً","رَضِيتُ بِاللهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",3,"💎 من قالها 3 مرات حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة<br><small>أبو داود والترمذي، حسنه الألباني</small>"],
+["اللهم إني أصبحت أشهدك","اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",4,"💎 من قالها 4 مرات حين يصبح وحين يمسي أعتقه الله من النار<br><small>أبو داود، حسنه الألباني</small>"],
+["اللهم ما أصبح بي من نعمة","اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",1,"💎 من قالها حين يصبح فقد أدى شكر يومه، ومن قالها حين يمسي فقد أدى شكر ليلته<br><small>أبو داود، حسنه الألباني</small>"],
+["حسبي الله","حَسْبِيَ اللهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",7,""],
+["بسم الله الذي لا يضر","بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",3,"💎 من قالها 3 مرات حين يصبح وحين يمسي لم تضره فجأة بلاء<br><small>أبو داود والترمذي، صححه الألباني</small>"],
+["اللهم بك أصبحنا","اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",1,""],
+["أصبحنا على فطرة الإسلام","أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",1,""],
+["سبحان الله وبحمده عدد خلقه","سُبْحَانَ اللهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",3,"💎 لقد قلت بعدك 4 كلمات 3 مرات لو وزنت بما قلت منذ اليوم لوزنتهن<br><small>صحيح مسلم</small>"],
+["اللهم عافني","اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",3,""],
+["اللهم إني أعوذ بك من الكفر والفقر","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",3,""],
+["اللهم إني أسألك العفو والعافية","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",1,""],
+["يا حي يا قيوم","يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",3,""],
+["أصبحنا وأصبح الملك لله رب العالمين","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ للهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",1,""],
+["اللهم عالم الغيب والشهادة","اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",1,"💎 قال النبي ﷺ: قله إذا أصبحت وإذا أمسيت وإذا أخذت مضجعك<br><small>أبو داود والترمذي، صححه الألباني</small>"],
+["اللهم صل على نبينا محمد","اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ",10,""],
+["اللهم إنا نعوذ بك من أن نشرك","اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ",3,""],
+["اللهم إني أعوذ بك من الهم والحزن","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",3,""],
+["أستغفر الله","أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",3,""],
+["يا رب لك الحمد","يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ",3,""],
+["لا إله إلا الله","لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",10,"💎 من قالها 10 مرات كانت له عدل 4 رقاب، وكتبت له 10 حسنات ومحيت عنه 10 سيئات<br><small>صحيح البخاري ومسلم</small>"],
+["اللهم أنت ربي عليك توكلت","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ وَأَنَّ اللهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ",1,""],
+["سبحان الله وبحمده","سُبْحَانَ اللهِ وَبِحَمْدِهِ",100,"💎 من قالها في يوم مائة مرة حُطَّت خطاياه وإن كانت مثل زبد البحر<br><small>صحيح البخاري ومسلم</small>"],
+["أستغفر الله 100","أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ",100,"💎 يا أيها الناس توبوا إلى الله، فإني أتوب في اليوم إليه مائة مرة<br><small>صحيح مسلم</small>"]
+];
+
+var NOOM=[
+["النوم على وضوء","✅ توضئي قبل النوم<br>✅ نامي على جنبك الأيمن<br>✅ انفضي فراشك ثلاثاً",1,"💎 من بات طاهراً بات في شعاره ملك<br><small>الطبراني، حسنه الألباني</small>"],
+["سورة الملك","اقرئي سورة الملك كاملة قبل النوم",1,"💎 سورة من القرآن 30 آية شفعت لرجل حتى غُفر له<br><small>أبو داود والترمذي، صححه الألباني</small>"],
+["سورة السجدة","اقرئي سورة السجدة كاملة قبل النوم",1,"💎 كان النبي ﷺ لا ينام حتى يقرأها<br><small>الترمذي، صححه الألباني</small>"],
+["آمن الرسول","آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ. لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",1,"💎 من قرأها في ليلة كفتاه<br><small>صحيح البخاري ومسلم</small>"],
+["آية الكرسي","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ... وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,"💎 لا يزال عليك من الله حافظ ولا يقربك شيطان حتى تصبحي<br><small>صحيح البخاري</small>"],
+["الإخلاص والفلق والناس مع المسح","اجمعي كفيك ثم انفثي فيهما واقرئي ثم امسحي بهما ما استطعتِ من جسدك، ثلاث مرات<br><br>قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br><br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ ۞ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۞ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ<br><br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ ۞ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ",3,"💎 كان النبي ﷺ إذا أوى إلى فراشه فعل ذلك<br><small>صحيح البخاري</small>"],
+["باسمك ربي وضعت جنبي","بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",1,""],
+["اللهم قني عذابك","اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",3,""],
+["باسمك اللهم أموت وأحيا","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",1,""],
+["سبحان الله","سُبْحَانَ اللهِ",33,"💎 خير لكما من خادم<br><small>صحيح البخاري ومسلم</small>"],
+["الحمد لله","الْحَمْدُ للهِ",33,""],
+["الله أكبر","اللهُ أَكْبَرُ",34,""],
+["اللهم أسلمت نفسي إليك","اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",1,"💎 من قالها ثم مات من ليلته مات على الفطرة<br><small>صحيح البخاري ومسلم</small>"],
+["قراءة الكافرون","قُلْ يَا أَيُّهَا الْكَافِرُونَ ۞ لَا أَعْبُدُ مَا تَعْبُدُونَ ۞ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۞ وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ ۞ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۞ لَكُمْ دِينُكُمْ وَلِيَ دِينِ",1,"💎 اقرأها ثم نم على خاتمتها، فإنها براءة من الشرك<br><small>أبو داود والترمذي، حسنه الألباني</small>"],
+["الحمد لله الذي أطعمنا","الْحَمْدُ للهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ",1,""]
+];
+
+var SALAH=[
+["أستغفر الله","أَسْتَغْفِرُ اللهَ",3,"💎 كان النبي ﷺ إذا سلم من الصلاة استغفر 3 مرات<br><small>صحيح مسلم</small>"],
+["اللهم أنت السلام","اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",1,""],
+["آية الكرسي","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ... وَهُوَ الْعَلِيُّ الْعَظِيمُ",1,"💎 من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت<br><small>النسائي، صححه الألباني</small>"],
+["الإخلاص والفلق والناس","قُلْ هُوَ اللَّهُ أَحَدٌ ۞ اللَّهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ<br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِن شَرِّ مَا خَلَقَ<br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ",1,""],
+["سبحان الله والحمد لله والله أكبر","سُبْحَانَ اللهِ (33) - الْحَمْدُ للهِ (33) - اللهُ أَكْبَرُ (33)",1,"💎 من سبح 33 وحمد 33 وكبر 33 دبر كل صلاة غُفرت ذنوبه وإن كانت مثل زبد البحر<br><small>صحيح مسلم</small>"],
+["لا إله إلا الله وحده","لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",1,""],
+["اللهم أعني على ذكرك","اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",1,"💎 وصية النبي ﷺ لمعاذ أن يقولها دبر كل صلاة<br><small>أبو داود والنسائي، صححه الألباني</small>"]
+];
+
+var JAMIA=[
+["ربنا آتنا في الدنيا حسنة","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",1,"💎 كان أكثر دعاء النبي ﷺ<br><small>صحيح البخاري ومسلم</small>"],
+["لا إله إلا أنت سبحانك","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",1,"💎 ما دعا بها مسلم في شيء قط إلا استجاب الله له<br><small>الترمذي، صححه الألباني</small>"],
+["اللهم اغفر لي وارحمني","اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْزُقْنِي",1,""],
+["اللهم أعني على ذكرك","اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",1,"💎 وصية النبي ﷺ لمعاذ<br><small>أبو داود، صححه الألباني</small>"],
+["اللهم إني أسألك المعافاة","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْمُعَافَاةَ فِي الدُّنْيَا وَالْآخِرَةِ",1,""],
+["اللهم أصلح لي ديني","اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي",1,"💎 من دعاء النبي ﷺ<br><small>صحيح مسلم</small>"],
+["اللهم إني أسألك الهدى والتقى","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",1,"💎 من دعاء النبي ﷺ<br><small>صحيح مسلم</small>"],
+["يا مقلب القلوب","يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",1,"💎 كان أكثر دعاء النبي ﷺ<br><small>الترمذي، صححه الألباني</small>"],
+["يا مصرف القلوب","يَا مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",1,"💎 من دعاء النبي ﷺ<br><small>صحيح مسلم</small>"],
+["اللهم اهدني وسددني","اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي",1,"💎 من دعاء النبي ﷺ<br><small>صحيح مسلم</small>"],
+["اللهم إنك عفو","اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",1,"💎 وصية النبي ﷺ لعائشة في ليلة القدر<br><small>الترمذي، صححه الألباني</small>"],
+["اللهم اكفني بحلالك","اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",1,"💎 من دعاء النبي ﷺ<br><small>الترمذي، حسنه الألباني</small>"],
+["اللهم إني أعوذ بك من زوال نعمتك","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ",1,"💎 من دعاء النبي ﷺ<br><small>صحيح مسلم</small>"],
+["اللهم إني أسألك الجنة","اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ - اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ",3,"💎 من سأل الله الجنة 3 مرات قالت الجنة: اللهم أدخله الجنة<br><small>الترمذي والنسائي، صححه الألباني</small>"],
+["اللهم إني أسألك من الخير كله","اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ",1,"💎 علّمه النبي ﷺ لعائشة<br><small>ابن ماجه، صححه الألباني</small>"],
+["اللهم إني أسألك الثبات","اللَّهُمَّ إِنِّي أَسْأَلُكَ الثَّبَاتَ فِي الْأَمْرِ، وَالْعَزِيمَةَ عَلَى الرُّشْدِ، وَأَسْأَلُكَ شُكْرَ نِعْمَتِكَ، وَحُسْنَ عِبَادَتِكَ، وَأَسْأَلُكَ قَلْبًا سَلِيمًا، وَلِسَانًا صَادِقًا",1,"💎 من دعاء النبي ﷺ<br><small>النسائي، صححه الألباني</small>"],
+["اللهم اقسم لنا من خشيتك","اللَّهُمَّ اقْسِمْ لَنَا مِنْ خَشْيَتِكَ مَا يَحُولُ بَيْنَنَا وَبَيْنَ مَعَاصِيكَ، وَمِنْ طَاعَتِكَ مَا تُبَلِّغُنَا بِهِ جَنَّتَكَ",1,"💎 من دعاء النبي ﷺ<br><small>الترمذي، حسنه الألباني</small>"],
+["اللهم احفظني بالإسلام","اللَّهُمَّ احْفَظْنِي بِالْإِسْلَامِ قَائِمًا، وَاحْفَظْنِي بِالْإِسْلَامِ قَاعِدًا، وَاحْفَظْنِي بِالْإِسْلَامِ رَاقِدًا، وَلَا تُشْمِتْ بِي عَدُوًّا وَلَا حَاسِدًا",1,""],
+["اللهم بعلمك الغيب","اللَّهُمَّ بِعِلْمِكَ الْغَيْبَ وَقُدْرَتِكَ عَلَى الْخَلْقِ أَحْيِنِي مَا عَلِمْتَ الْحَيَاةَ خَيْرًا لِي، وَتَوَفَّنِي إِذَا عَلِمْتَ الْوَفَاةَ خَيْرًا لِي",1,"💎 من دعاء النبي ﷺ<br><small>النسائي، صححه الألباني</small>"],
+["رب أعني ولا تعن علي","رَبِّ أَعِنِّي وَلَا تُعِنْ عَلَيَّ، وَانْصُرْنِي وَلَا تَنْصُرْ عَلَيَّ، وَامْكُرْ لِي وَلَا تَمْكُرْ عَلَيَّ، وَاهْدِنِي وَيَسِّرِ الْهُدَى لِي",1,"💎 من دعاء النبي ﷺ<br><small>أبو داود والترمذي، صححه الألباني</small>"],
+["اللهم حاسبني حسابا يسيرا","اللَّهُمَّ حَاسِبْنِي حِسَابًا يَسِيرًا",1,""],
+["اللهم إني أسألك فعل الخيرات","اللَّهُمَّ إِنِّي أَسْأَلُكَ فِعْلَ الْخَيْرَاتِ، وَتَرْكَ الْمُنْكَرَاتِ، وَحُبَّ الْمَسَاكِينِ",1,"💎 من دعاء النبي ﷺ<br><small>الترمذي، صححه الألباني</small>"],
+["اللهم إني عبدك ابن عبدك","اللَّهُمَّ إِنِّي عَبْدُكَ، وَابْنُ عَبْدِكَ، وَابْنُ أَمَتِكَ، نَاصِيَتِي بِيَدِكَ، مَاضٍ فِيَّ حُكْمُكَ، عَدْلٌ فِيَّ قَضَاؤُكَ، أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي",1,"💎 ما دعا به عبد قط إلا فرّج الله همه<br><small>مسند أحمد، صححه الألباني</small>"],
+["اللهم مالك الملك","اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَاءُ، وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَاءُ، وَتُعِزُّ مَنْ تَشَاءُ، وَتُذِلُّ مَنْ تَشَاءُ، بِيَدِكَ الْخَيْرُ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",1,""],
+["اللهم رب السماوات السبع","اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، اقْضِ عَنِّي الدَّيْنَ وَأَغْنِنِي مِنَ الْفَقْرِ",1,"💎 من دعاء النبي ﷺ<br><small>صحيح مسلم</small>"],
+["اللهم إني أسألك إيمانا لا يرتد","اللَّهُمَّ إِنِّي أَسْأَلُكَ إِيمَانًا لَا يَرْتَدُّ، وَنَعِيمًا لَا يَنْفَدُ، وَمُرَافَقَةَ مُحَمَّدٍ ﷺ فِي أَعْلَى جَنَّةِ الْخُلْدِ",1,"💎 من دعاء النبي ﷺ<br><small>مسند أحمد، صححه الألباني</small>"],
+["اللهم انفعني بما علمتني","اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي، وَعَلِّمْنِي مَا يَنْفَعُنِي، وَارْزُقْنِي عِلْمًا تَنْفَعُنِي بِهِ",1,"💎 من دعاء النبي ﷺ<br><small>الترمذي، صححه الألباني</small>"],
+["اللهم اجعل في قلبي نورا","اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا، وَفِي بَصَرِي نُورًا، وَفِي سَمْعِي نُورًا، وَعَنْ يَمِينِي نُورًا، وَعَنْ يَسَارِي نُورًا، وَفَوْقِي نُورًا، وَتَحْتِي نُورًا، وَأَمَامِي نُورًا، وَخَلْفِي نُورًا، وَاجْعَلْ لِي نُورًا",1,"💎 من دعاء النبي ﷺ<br><small>صحيح البخاري ومسلم</small>"],
+["اللهم إني أعوذ بك من الهم والحزن","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",1,"💎 من دعاء النبي ﷺ<br><small>صحيح البخاري</small>"],
+["اللهم إني أسألك حبك","اللَّهُمَّ إِنِّي أَسْأَلُكَ حُبَّكَ، وَحُبَّ مَنْ يُحِبُّكَ، وَحُبَّ عَمَلٍ يُقَرِّبُنِي إِلَى حُبِّكَ",1,"💎 من دعاء داود عليه السلام<br><small>الترمذي، صححه الألباني</small>"],
+["ربنا هب لنا من أزواجنا","رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",1,""],
+["اللهم إني أعوذ بك من شر سمعي","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي وَبَصَرِي وَلِسَانِي وَقَلْبِي",1,"💎 من دعاء النبي ﷺ<br><small>أبو داود والترمذي، صححه الألباني</small>"],
+["اللهم إني أعوذ بك من البرص","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ وَالْجُنُونِ وَالْجُذَامِ وَمِنْ سَيِّئِ الْأَسْقَامِ",1,"💎 من دعاء النبي ﷺ<br><small>أبو داود والنسائي، صححه الألباني</small>"],
+["اللهم إني أعوذ بك من جار السوء","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَارِ السُّوءِ فِي دَارِ الْمُقَامَةِ، فَإِنَّ جَارَ الْبَادِيَةِ يَتَحَوَّلُ",1,"💎 من دعاء النبي ﷺ<br><small>النسائي، صححه الألباني</small>"],
+["اللهم إني أعوذ بك من الكسل","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ وَالْهَرَمِ وَالْمَأْثَمِ وَالْمَغْرَمِ",1,"💎 من دعاء النبي ﷺ<br><small>صحيح البخاري ومسلم</small>"]
+];
+
+var RUQYA=[
+["مقدمة التعوذات","فَمِنَ التَّعَوُّذَاتِ وَالرُّقَى الْإِكْثَارُ مِنْ قِرَاءَةِ الْمُعَوِّذَتَيْنِ، وَفَاتِحَةِ الْكِتَابِ، وَآيَةِ الْكُرْسِيِّ، وَمِنْهَا التَّعَوُّذَاتُ النَّبَوِيَّةُ.",1,"💎 وَمَنْ جَرَّبَ هَذِهِ الدَّعَوَاتِ عَرَفَ مِقْدَارَ مَنْفَعَتِهَا، فَإِنَّهَا سِلَاحٌ وَالسِّلَاحُ بِضَارِبِهِ. - ابن القيم | زاد المعاد"],
+["أعوذ بكلمات الله التامات","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",1,"💎 من قالها حين يمسي لم تضره شيء<br><small>صحيح مسلم</small>"],
+["أعوذ بكلمات الله التامة من كل شيطان","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",1,"💎 كان النبي ﷺ يعوذ بها الحسن والحسين<br><small>صحيح البخاري</small>"],
+["أعوذ بكلمات الله التامات التي لا يجاوزهن","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ، مِنْ شَرِّ مَا خَلَقَ وَذَرَأَ وَبَرَأَ، وَمِنْ شَرِّ مَا يَنْزِلُ مِنَ السَّمَاءِ، وَمِنْ شَرِّ مَا يَعْرُجُ فِيهَا، وَمِنْ شَرِّ مَا ذَرَأَ فِي الْأَرْضِ، وَمِنْ شَرِّ مَا يَخْرُجُ مِنْهَا، وَمِنْ شَرِّ فِتَنِ اللَّيْلِ وَالنَّهَارِ، وَمِنْ شَرِّ طَوَارِقِ اللَّيْلِ إِلَّا طَارِقًا يَطْرُقُ بِخَيْرٍ يَا رَحْمَنُ",1,""],
+["أعوذ بكلمات الله التامة من غضبه","أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَمِنْ شَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",1,"💎 من دعاء النبي ﷺ لمن فزع من النوم<br><small>أبو داود والترمذي، حسنه الألباني</small>"],
+["اللهم إني أعوذ بوجهك الكريم","اللَّهُمَّ إِنِّي أَعُوذُ بِوَجْهِكَ الْكَرِيمِ، وَكَلِمَاتِكَ التَّامَّاتِ مِنْ شَرِّ مَا أَنْتَ آخِذٌ بِنَاصِيَتِهِ، اللَّهُمَّ أَنْتَ تَكْشِفُ الْمَأْثَمَ وَالْمَغْرَمَ، اللَّهُمَّ إِنَّهُ لَا يُهْزَمُ جُنْدُكَ، وَلَا يُخْلَفُ وَعْدُكُ، سُبْحَانَكَ وَبِحَمْدِكَ",1,""],
+["أعوذ بوجه الله العظيم","أَعُوذُ بِوَجْهِ اللَّهِ الْعَظِيمِ الَّذِي لَا شَيْءَ أَعْظَمُ مِنْهُ، وَبِكَلِمَاتِهِ التَّامَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ، وَأَسْمَاءِ اللَّهِ الْحُسْنَى مَا عَلِمْتُ مِنْهَا، وَمَا لَمْ أَعْلَمْ، مِنْ شَرِّ مَا خَلَقَ، وَذَرَأَ، وَبَرَأَ، وَمِنْ شَرِّ كُلِّ ذِي شَرٍّ لَا أُطِيقُ شَرَّهُ، وَمِنْ شَرِّ كُلِّ ذِي شَرٍّ أَنْتَ آخِذٌ بِنَاصِيَتِهِ، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ",1,""],
+["اللهم أنت ربي عليك توكلت","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ، وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، وَأَحْصَى كُلَّ شَيْءٍ عَدَدًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ",1,""],
+["تحصنت بالله","تَحَصَّنْتُ بِاللَّهِ الَّذِي لَا إِلَهَ إِلَّا هُوَ، إِلَهِي وَإِلَهِ كُلِّ شَيْءٍ، وَاعْتَصَمْتُ بِرَبِّي وَرَبِّ كُلِّ شَيْءٍ، وَتَوَكَّلْتُ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ، وَاسْتَدْفَعْتُ الشَّرَّ بِلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، حَسْبِيَ اللَّهُ وَنِعْمَ الْوَكِيلُ، حَسْبِيَ الرَّبُّ مِنَ الْعِبَادِ، حَسْبِيَ الْخَالِقُ مِنَ الْمَخْلُوقِ، حَسْبِيَ الرَّازِقُ مِنَ الْمَرْزُوقِ، حَسْبِيَ الَّذِي هُوَ حَسْبِي، حَسْبِيَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ، وَهُوَ يُجِيرُ وَلَا يُجَارُ عَلَيْهِ، حَسْبِيَ اللَّهُ وَكَفَى، سَمِعَ اللَّهُ لِمَنْ دَعَا، لَيْسَ وَرَاءَ اللَّهِ مَرْمَى، حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",1,""]
+];
+
+function toMasa(arr){
+  return arr.map(function(it){
+    var t=it[0], x=it[1], v=it[3]||"";
+    t=t.replace(/أصبحت/g,"أمسيت").replace(/أصبحنا/g,"أمسينا").replace(/أصبح/g,"أمسى");
+    x=x.replace(/أَصْبَحْتُ/g,"أَمْسَيْتُ").replace(/أَصْبَحْنَا/g,"أَمْسَيْنَا").replace(/أَصْبَحَ/g,"أَمْسَى").replace(/هَذَا الْيَوْمِ/g,"هَذِهِ اللَّيْلَةِ").replace(/هَذَا الْيَوْم/g,"هَذِهِ اللَّيْلَة").replace(/النُّشُورُ/g,"الْمَصِيرُ").replace(/أصبحنا/g,"أمسينا").replace(/أصبحت/g,"أمسيت").replace(/أصبح/g,"أمسى");
+    x=x.replace(/خَيْرَ هَذَا الْيَوْمِ/g,"خَيْرَ هَذِهِ اللَّيْلَةِ");
+    return [t,x,it[2],v];
+  });
+}
+var MASA=toMasa(SABAH);
+MASA.push(["أعوذ بكلمات الله التامات","أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",3,"💎 من قالها حين يمسي لم تضره شيء<br><small>صحيح مسلم</small>"]);
+
+function renderList(listId, data){
+  var box=document.getElementById(listId);
+  box.innerHTML="";
+  data.forEach(function(it){
+    var card=document.createElement("div");
+    card.className="card";
+    var title=it[0] + (it[2]>1 ? " ("+it[2]+")" : "");
+    card.innerHTML="<h3>"+title+"</h3><div class='text'>"+it[1]+"</div>"+(it[3]?"<div class='virtue'>"+it[3]+"</div>":"");
+    box.appendChild(card);
+    initCard(card, it[2]);
+    var eb=document.createElement("button");
+    eb.className="edit-btn"; eb.textContent="✏️ تعديل";
+    eb.onclick=function(){ openEdit(card); };
+    card.appendChild(eb);
+  });
+}
+function initCard(card, total){
+  var left=total;
+  var wrap=document.createElement("div");
+  wrap.innerHTML='<div class="progress"><div class="progress-fill"></div></div><div class="count-txt">باقي: '+left+' / '+total+'</div><div class="btn-row"><button class="done-btn">✓ اضغط هنا</button><button class="minus-btn">−</button><button class="reset-btn">↺</button></div>';
+  card.appendChild(wrap);
+  var fill=wrap.querySelector(".progress-fill"), txt=wrap.querySelector(".count-txt"), btn=wrap.querySelector(".done-btn");
+  function upd(){ var done=total-left; fill.style.width=Math.round(done/total*100)+"%"; if(left<=0){card.classList.add("done"); txt.textContent="✓ تم ✅"; btn.textContent="✓ تم ✅";} else {card.classList.remove("done"); txt.textContent="باقي: "+left+" / "+total; btn.textContent="✓ اضغط هنا";} }
+  btn.onclick=function(){ if(left>0){left--; upd();} };
+  wrap.querySelector(".minus-btn").onclick=function(){ if(left<total){left++; upd();} };
+  wrap.querySelector(".reset-btn").onclick=function(){ left=total; upd(); };
+  upd();
+}
+function initTasbihCard(card, target){
+  var count=0, total=0, cycles=0;
+  var wrap=document.createElement("div");
+  wrap.className="tasbih-count-wrap";
+  wrap.innerHTML='<div class="tasbih-num">0</div><div class="tasbih-status">0 / '+target+'</div><div class="tasbih-total">الإجمالي: 0 | دورة: 0</div><div class="btn-row" style="margin-top:10px"><button class="done-btn">✓ اضغط هنا</button><button class="reset-btn">↺ تصفير</button></div>';
+  card.appendChild(wrap);
+  var nEl=wrap.querySelector(".tasbih-num"), sEl=wrap.querySelector(".tasbih-status"), tEl=wrap.querySelector(".tasbih-total");
+  function upd(){ nEl.textContent=count; sEl.textContent=count+" / "+target; tEl.textContent="الإجمالي: "+total+" | دورة: "+cycles; }
+  wrap.querySelector(".done-btn").onclick=function(){ count++; total++; if(count>=target){ cycles++; sEl.textContent="✓ تم دورة "+cycles+" ✅"; tEl.textContent="الإجمالي: "+total+" | دورة: "+cycles; nEl.textContent=count; card.classList.add("done"); setTimeout(function(){card.classList.remove("done"); count=0; upd();},700);} else {upd();} };
+  wrap.querySelector(".reset-btn").onclick=function(){ count=0; total=0; cycles=0; card.classList.remove("done"); upd(); };
+  upd();
+}
+
+var curCard=null, curTitle="";
+function openEdit(card){
+  curCard=card;
+  var h=card.querySelector("h3").textContent;
+  var m=h.match(/^(.*)\s*\((\d+)\)\s*$/);
+  curTitle=m?m[1].trim():h;
+  var cnt=m?m[2]:"1";
+  var rawText=card.querySelector(".text").innerHTML.replace(/<br\s*\/?>/gi,"\n");
+  var tmp=document.createElement("div"); tmp.innerHTML=rawText; var cleanText=tmp.textContent;
+  document.getElementById("editText").value=cleanText;
+  document.getElementById("editCount").value=cnt;
+  document.getElementById("editModal").classList.add("open");
+}
+function closeEdit(){ document.getElementById("editModal").classList.remove("open"); curCard=null; }
+function saveEdit(){
+  if(!curCard) return;
+  var nx=document.getElementById("editText").value.trim();
+  var nCount=parseInt(document.getElementById("editCount").value)||1;
+  if(!nx){ alert("اكتبي نص الذكر"); return; }
+  curCard.querySelector("h3").textContent = nCount>1 ? curTitle+" ("+nCount+")" : curTitle;
+  curCard.querySelector(".text").textContent=nx;
+  var old=curCard.querySelector(".progress");
+  if(old) old.parentElement.remove();
+  var old2=curCard.querySelector(".tasbih-count-wrap");
+  if(old2) old2.remove();
+  if(curCard.classList.contains("custom-tasbih")){ initTasbihCard(curCard,nCount); }
+  else { initCard(curCard,nCount); }
+  saveAll();
+  closeEdit();
+}
+function deleteCurrent(){
+  if(!curCard) return;
+  if(!confirm("متأكدة تحذفي الذكر ده؟")) return;
+  curCard.remove();
+  saveAll();
+  closeEdit();
+}
+document.getElementById("editModal").addEventListener("click", function(e){ if(e.target===this) closeEdit(); });
+
+function addDhikr(group){
+  var text=document.getElementById("text-"+group).value.trim();
+  var target=parseInt(document.getElementById("count-"+group).value)||1;
+  if(!text){alert("اكتبي نص الذكر الأول");return;}
+  var title=text.split("\n")[0].slice(0,50);
+  var card=document.createElement("div");
+  card.className="card custom-tasbih";
+  card.setAttribute("data-title",title);
+  card.setAttribute("data-text",text);
+  card.setAttribute("data-target",target);
+  card.innerHTML="<h3>"+(target>1?title+" ("+target+")":title)+"</h3><div class='text'>"+text+"</div>";
+  document.getElementById(group+"-list").appendChild(card);
+  initTasbihCard(card,target);
+  var eb=document.createElement("button"); eb.className="edit-btn"; eb.textContent="✏️ تعديل"; eb.onclick=function(){openEdit(card);}; card.appendChild(eb);
+  var del=document.createElement("button"); del.className="edit-btn"; del.textContent="🗑️ حذف"; del.onclick=function(){card.remove(); saveAll();}; card.appendChild(del);
+  saveAll();
+  document.getElementById("text-"+group).value="";
+  document.getElementById("form-"+group).style.display="none";
+  alert("تمت إضافة الذكر ✅");
+}
+function saveAll(){
+  try{
+    var data={};
+    ["sabah","masa","noom","salah","jamia","ruqya"].forEach(function(g){
+      var arr=[];
+      document.querySelectorAll("#"+g+"-list .custom-tasbih").forEach(function(c){ arr.push([c.getAttribute("data-title"), c.getAttribute("data-text"), c.getAttribute("data-target")]); });
+      data[g]=arr;
+    });
+    localStorage.setItem("customDhikr2", JSON.stringify(data));
+    var edited={};
+    ["sabah","masa","noom","salah","jamia","ruqya"].forEach(function(g){
+      var arr=[];
+      document.querySelectorAll("#"+g+"-list .card:not(.custom-tasbih)").forEach(function(c){ arr.push([c.querySelector("h3").textContent, c.querySelector(".text").textContent]); });
+      edited[g]=arr;
+    });
+    localStorage.setItem("editedOriginals2", JSON.stringify(edited));
+  }catch(e){}
+}
+function loadAll(){
+  try{
+    var edited=JSON.parse(localStorage.getItem("editedOriginals2")||"{}");
+    var needReset=false;
+    ["sabah","masa"].forEach(function(g){ if(edited[g] && edited[g].length<5) needReset=true; });
+    if(needReset){ localStorage.removeItem("editedOriginals2"); localStorage.removeItem("customDhikr2"); edited={}; }
+    Object.keys(edited).forEach(function(g){
+      var cards=document.querySelectorAll("#"+g+"-list .card:not(.custom-tasbih)");
+      edited[g].forEach(function(it,i){ if(cards[i]){ cards[i].querySelector("h3").textContent=it[0]; cards[i].querySelector(".text").textContent=it[1]; } });
+    });
+    var custom=JSON.parse(localStorage.getItem("customDhikr2")||"{}");
+    Object.keys(custom).forEach(function(g){
+      if(!document.getElementById(g+"-list")) return;
+      custom[g].forEach(function(it){
+        var title=it[0], text=it[1], target=parseInt(it[2])||1;
+        var card=document.createElement("div"); card.className="card custom-tasbih";
+        card.setAttribute("data-title",title); card.setAttribute("data-text",text); card.setAttribute("data-target",target);
+        card.innerHTML="<h3>"+(target>1?title+" ("+target+")":title)+"</h3><div class='text'>"+text+"</div>";
+        document.getElementById(g+"-list").appendChild(card);
+        initTasbihCard(card,target);
+        var eb=document.createElement("button"); eb.className="edit-btn"; eb.textContent="✏️ تعديل"; eb.onclick=function(){openEdit(card);}; card.appendChild(eb);
+        var del=document.createElement("button"); del.className="edit-btn"; del.textContent="🗑️ حذف"; del.onclick=function(){card.remove(); saveAll();}; card.appendChild(del);
+      });
+    });
+  }catch(e){}
+}
+renderList("sabah-list", SABAH);
+renderList("masa-list", MASA);
+renderList("noom-list", NOOM);
+renderList("salah-list", SALAH);
+renderList("jamia-list", JAMIA);
+renderList("ruqya-list", RUQYA);
+loadAll();
+var counts={c1:0,c2:0,c3:0,c4:0,c5:0,c6:0};
+function addCount(id){counts[id]++;document.getElementById(id).innerText=counts[id]}
+function resetCount(id){counts[id]=0;document.getElementById(id).innerText="0"}
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+</script>
+</body>
+</html>
